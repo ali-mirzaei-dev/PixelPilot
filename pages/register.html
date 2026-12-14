@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account — PixelPilot</title>
+    <meta name="description" content="Create your PixelPilot account and start turning product photos into professional advertisements.">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../src/css/output.css">
+</head>
+<body>
+
+    <div class="relative grid min-h-screen lg:grid-cols-2">
+
+        <!-- ================= Form panel ================= -->
+        <div class="relative flex min-h-screen flex-col px-6 py-8 sm:px-12">
+            <div class="flex items-center justify-between">
+                <a href="../index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-text-secondary transition-colors hover:text-text">
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    Back to website
+                </a>
+                <label class="icon-btn theme-toggle" title="Toggle theme">
+                    <input type="checkbox" class="pp-theme-input peer sr-only">
+                    <svg class="h-[1.1rem] w-[1.1rem] peer-checked:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="hidden h-[1.1rem] w-[1.1rem] peer-checked:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </label>
+            </div>
+
+            <div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+                <a href="../index.html" class="inline-flex items-center gap-2.5 self-start">
+                    <svg class="h-10 w-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <rect width="48" height="48" rx="13" fill="#B85C38"/>
+                        <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9"/>
+                        <circle cx="35" cy="12.5" r="3" fill="#E0C097"/>
+                    </svg>
+                    <span class="text-xl font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+                </a>
+
+                <h1 class="mt-10 text-3xl font-extrabold tracking-tight">Create your account</h1>
+                <p class="mt-2.5 text-sm leading-relaxed text-text-secondary">Start turning ordinary product photos into professional advertising visuals.</p>
+
+                <form action="#" class="mt-9 space-y-5">
+                    <label class="block">
+                        <span class="field-text">Full name</span>
+                        <input type="text" name="fullname" autocomplete="name" class="input-field" placeholder="--">
+                    </label>
+
+                    <label class="block">
+                        <span class="field-text">Email address</span>
+                        <input type="email" name="email" autocomplete="email" class="input-field" placeholder="--">
+                    </label>
+
+                    <label class="block">
+                        <span class="field-text">Password</span>
+                        <span class="relative block">
+                            <input type="password" name="password" autocomplete="new-password" class="input-field pr-12" placeholder="--">
+                            <span class="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center text-text-secondary" title="Show password">
+                                <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                        </span>
+                        <span class="field-hint">Use at least 8 characters with a mix of letters and numbers.</span>
+                    </label>
+
+                    <label class="block">
+                        <span class="field-text">Confirm password</span>
+                        <span class="relative block">
+                            <input type="password" name="confirm-password" autocomplete="new-password" class="input-field pr-12" placeholder="--">
+                            <span class="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center text-text-secondary" title="Show password">
+                                <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                        </span>
+                    </label>
+
+                    <label class="flex cursor-pointer items-start gap-2.5 pt-1 text-sm leading-relaxed text-text-secondary">
+                        <input type="checkbox" name="terms" class="checkbox-field mt-0.5">
+                        <span>I agree to the <a href="#" class="link-accent">Terms of Service</a> and <a href="#" class="link-accent">Privacy Policy</a>.</span>
+                    </label>
+
+                    <button type="button" class="btn btn-primary btn-lg mt-2 w-full">
+                        Create Account
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </form>
+
+                <p class="mt-8 text-center text-sm text-text-secondary">
+                    Already have an account?
+                    <a href="login.html" class="link-accent">Sign in</a>
+                </p>
+            </div>
+
+            <p class="text-center text-xs text-text-secondary">© -- PixelPilot. All rights reserved.</p>
+        </div>
+
+        <!-- ================= Decorative image panel ================= -->
+        <aside class="relative hidden overflow-hidden lg:block" title="PixelPilot advertisement example">
+            <img src="../src/assets/images/skincare-minimal.jpg" alt="Minimal AI-generated skincare advertisement on a warm beige backdrop" width="864" height="1152" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10"></div>
+            <div class="absolute inset-x-0 bottom-0 p-12">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
+                    <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    PixelPilot Studio
+                </span>
+                <p class="mt-5 max-w-md text-2xl leading-snug font-bold text-white">Your products deserve advertising that sells.</p>
+                <p class="mt-3 max-w-sm text-sm leading-relaxed text-white/70">Upload a photo, choose a style and generate a professional advertisement in seconds.</p>
+            </div>
+        </aside>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,506 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   PixelPilot — Design System
+   Tailwind CSS v4 (CSS-first configuration)
+   Warm, earthy, premium editorial identity. Dark theme is the default.
+   ========================================================================== */
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Dark theme (default) */
+    --color-primary: #B85C38;
+    --color-primary-hover: #9E4B2F;
+    --color-accent: #E0C097;
+    --color-background: #2D2424;
+    --color-surface: #5C3D2E;
+    --color-surface-hover: #704B39;
+    --color-text: #FFFBE9;
+    --color-text-secondary: #CEAB93;
+    --color-text-black: #000000;
+    --color-text-white: #ffffff;
+    --color-border: #5C3D2E;
+
+    /* Semantic foregrounds for accent / primary fills */
+    --color-on-primary: #ffffff;
+    --color-on-accent: #2D2424;
+}
+
+@layer base {
+    :root {
+        color-scheme: dark;
+    }
+
+    /* The .light class overrides the default dark theme.
+       The same override also powers the CSS-only theme toggle:
+       a hidden checkbox (class pp-theme-input) inside a label toggles
+       the light variables via :has() — no JavaScript involved. */
+    .light,
+    html:has(.pp-theme-input:checked) {
+        color-scheme: light;
+
+        --color-primary: #AD8B73;
+        --color-primary-hover: #96745D;
+        --color-accent: #E3CAA5;
+        --color-background: #FFFBE9;
+        --color-surface: #FFFFFF;
+        --color-surface-hover: #F5EEDC;
+        --color-text: #2D2424;
+        --color-text-secondary: #5C3D2E;
+        --color-text-black: #000000;
+        --color-text-white: #ffffff;
+        --color-border: #E3CAA5;
+        --color-on-primary: #2D2424;
+        --color-on-accent: #2D2424;
+    }
+
+    body {
+        @apply bg-background font-sans text-text antialiased;
+    }
+
+    ::selection {
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+
+    /* Scrollbars */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--color-surface) 75%, transparent) transparent;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+        border-radius: 999px;
+        border: 2px solid var(--color-background);
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    summary {
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    details > summary {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    /* ------------------------------------------------ Layout helpers */
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+    }
+
+    .section-pad {
+        @apply py-16 sm:py-24;
+    }
+
+    /* ------------------------------------------------ Buttons */
+    .btn {
+        @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl text-sm font-semibold leading-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-on-primary shadow-lg shadow-primary/25 hover:bg-primary-hover active:scale-[0.98];
+    }
+
+    .btn-outline {
+        @apply border border-border bg-transparent text-text hover:border-primary/50 hover:bg-surface/40;
+    }
+
+    .btn-ghost {
+        @apply text-text-secondary hover:bg-surface/40 hover:text-text;
+    }
+
+    .btn-accent {
+        @apply bg-accent text-on-accent hover:bg-accent/85;
+    }
+
+    .btn-danger {
+        @apply border border-primary/60 bg-primary/10 text-on-primary hover:bg-primary/20;
+    }
+
+    .btn-sm {
+        @apply px-3.5 py-2 text-xs;
+    }
+
+    .btn-md {
+        @apply px-5 py-3;
+    }
+
+    .btn-lg {
+        @apply px-7 py-4 text-base;
+    }
+
+    .icon-btn {
+        @apply relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface/40 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+    }
+
+    /* ------------------------------------------------ Forms */
+    .field-text {
+        @apply mb-2 block text-sm font-semibold text-text;
+    }
+
+    .field-hint {
+        @apply mt-1.5 block text-xs text-text-secondary;
+    }
+
+    .input-field {
+        @apply w-full rounded-xl border border-border bg-surface/25 px-4 py-3 text-sm text-text transition-colors placeholder:text-text-secondary/60 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+    }
+
+    .textarea-field {
+        @apply w-full min-h-32 resize-y rounded-xl border border-border bg-surface/25 px-4 py-3 text-sm text-text transition-colors placeholder:text-text-secondary/60 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+    }
+
+    .select-field {
+        @apply w-full cursor-pointer rounded-xl border border-border bg-surface/25 px-4 py-3 text-sm text-text transition-colors hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+    }
+    
+    /* Native select options need explicit colors in some browsers */
+    .select-field option {
+        background-color: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    .checkbox-field {
+        @apply h-4 w-4 cursor-pointer shrink-0 rounded accent-primary;
+    }
+
+    /* ------------------------------------------------ Cards */
+    .card {
+        @apply rounded-2xl border border-border/70 bg-surface/30;
+    }
+
+    .card-hover {
+        @apply transition-all duration-300 hover:border-primary/40 hover:bg-surface/45;
+    }
+
+    .card-elevate {
+        @apply transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-black/20;
+    }
+
+    /* ------------------------------------------------ Navigation */
+    .top-link {
+        @apply text-sm font-medium text-text-secondary transition-colors hover:text-text;
+    }
+
+    /* Accessible inline links: underline affordance, full-contrast base,
+       primary color on hover (primary alone fails contrast on light bg). */
+    .link-accent {
+        @apply font-semibold text-text underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary;
+    }
+
+    /* Section eyebrow labels (small uppercase) — needs high contrast in both themes */
+    .eyebrow-label {
+        @apply text-xs font-extrabold tracking-[0.22em] text-text-secondary uppercase;
+    }
+
+    /* Large display accent text (headline spans) — primary in dark, deeper in light */
+    .display-accent {
+        @apply text-primary;
+    }
+
+    .light .display-accent,
+    html:has(.pp-theme-input:checked) .display-accent {
+        @apply text-primary-hover;
+    }
+
+    /* Small primary-tinted icons need more contrast in light theme */
+    .light svg.text-primary,
+    html:has(.pp-theme-input:checked) svg.text-primary {
+        color: var(--color-primary-hover);
+    }
+
+    .side-link {
+        @apply flex cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-hover/30 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+    }
+
+    .side-link-active {
+        @apply bg-primary/15 text-text hover:bg-primary/15;
+    }
+
+    .side-link-active svg {
+        @apply text-accent;
+    }
+
+    .nav-pill {
+        @apply inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border/60 px-4 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+    }
+
+    .nav-pill-active {
+        @apply border-primary/50 bg-primary/15 text-text;
+    }
+
+    .menu-item {
+        @apply flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface/40 hover:text-text;
+    }
+
+    /* ------------------------------------------------ Badges & avatar */
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-bold tracking-wide uppercase;
+    }
+
+    .badge-accent {
+        @apply bg-accent/15 text-text ring-1 ring-accent/35 ring-inset;
+    }
+
+    .badge-primary {
+        @apply bg-primary/15 text-text ring-1 ring-primary/40 ring-inset;
+    }
+
+    .avatar {
+        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-on-primary ring-2 ring-accent/45;
+    }
+
+    .avatar-lg {
+        @apply flex h-20 w-20 items-center justify-center rounded-full bg-primary/20 text-on-primary ring-4 ring-accent/40;
+    }
+
+    /* ------------------------------------------------ Progress & skeleton */
+    .progress-track {
+        @apply h-2 w-full overflow-hidden rounded-full bg-surface/70;
+    }
+
+    .progress-fill {
+        @apply block h-full rounded-full bg-primary transition-all duration-500;
+    }
+
+    .progress-fill-accent {
+        @apply block h-full rounded-full bg-accent;
+    }
+
+    .skeleton {
+        @apply relative overflow-hidden rounded-xl bg-surface/40;
+    }
+
+    .skeleton::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent);
+        animation: pp-shimmer 1.8s infinite;
+    }
+
+    /* ------------------------------------------------ Empty state & toast */
+    .empty-icon {
+        @apply flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/15 text-accent;
+    }
+
+    /* In light theme the accent icon needs more contrast against the faint chip */
+    .light .empty-icon,
+    html:has(.pp-theme-input:checked) .empty-icon {
+        color: var(--color-primary-hover);
+    }
+
+    /* Ghost step numbers (large decorative numerals) */
+    .ghost-number {
+        @apply text-accent/45;
+    }
+
+    .light .ghost-number,
+    html:has(.pp-theme-input:checked) .ghost-number {
+        @apply text-text-secondary/40;
+    }
+
+    .toast {
+        @apply fixed bottom-5 right-5 z-50 hidden w-full max-w-sm items-start gap-3 rounded-2xl border border-accent/30 bg-surface px-4 py-3.5 shadow-2xl shadow-black/30 sm:flex;
+    }
+
+    /* ------------------------------------------------ Upload zone */
+    .upload-zone {
+        @apply flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-border bg-surface/20 px-6 py-12 text-center transition-colors hover:border-primary/60 hover:bg-surface/35;
+    }
+
+    /* ------------------------------------------------ Peer-driven selection controls */
+    /* Radio/checkbox inputs live inside <label> elements as hidden peers;
+       the styled card that follows picks up peer-checked: utilities. */
+    .tab-pill {
+        @apply inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-border/60 bg-surface/20 px-4 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:text-text peer-checked:border-primary/50 peer-checked:bg-primary/15 peer-checked:text-text;
+    }
+
+    .option-card {
+        @apply relative block cursor-pointer rounded-2xl border border-border/70 bg-surface/25 transition-all duration-200 hover:border-primary/45 hover:bg-surface/40 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:ring-2 peer-checked:ring-primary/35;
+    }
+
+    .option-check {
+        @apply absolute right-3 top-3 z-10 flex h-6 w-6 scale-75 items-center justify-center rounded-full bg-primary text-on-primary opacity-0 shadow-lg shadow-primary/40 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100;
+    }
+
+    .swatch-ring {
+        @apply rounded-full transition-all duration-200 peer-checked:ring-2 peer-checked:ring-primary peer-checked:ring-offset-2 peer-checked:ring-offset-background;
+    }
+
+    /* ------------------------------------------------ Tooltip */
+    .pp-tooltip {
+        @apply pointer-events-none absolute top-0 left-1/2 z-50 hidden w-max max-w-56 -translate-x-1/2 -translate-y-full rounded-lg border border-border/70 bg-surface px-3 py-2 text-xs font-medium text-text opacity-0 shadow-xl shadow-black/20 transition-opacity duration-150 group-hover:block group-hover:opacity-100;
+    }
+
+    /* Variant for icons near the right edge: right-aligned, no overflow */
+    .pp-tooltip-end {
+        @apply left-auto right-0 translate-x-0;
+    }
+
+    /* ------------------------------------------------ Motion */
+    @keyframes pp-shimmer {
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    @keyframes pp-float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-6px);
+        }
+    }
+
+    @keyframes pp-progress {
+        0% {
+            inset-inline-start: -35%;
+        }
+        100% {
+            inset-inline-start: 100%;
+        }
+    }
+
+    @keyframes pp-pulse-dot {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.3;
+        }
+    }
+
+    .animate-float {
+        animation: pp-float 5s ease-in-out infinite;
+    }
+
+    .animate-dot {
+        animation: pp-pulse-dot 1.6s ease-in-out infinite;
+    }
+
+    .progress-indeterminate {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-indeterminate::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 35%;
+        border-radius: 999px;
+        background-color: var(--color-primary);
+        animation: pp-progress 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-float,
+        .animate-dot,
+        .skeleton::after,
+        .progress-indeterminate::after {
+            animation: none;
+        }
+    }
+}
+
+/* ==========================================================================
+   CSS-only state switching (no JavaScript)
+   Hidden radio inputs (peers) drive which panel is displayed, using :has().
+   Rules are intentionally UNLAYERED so they take precedence over utilities.
+   ========================================================================== */
+
+/* --- Create Studio: generation preview states --- */
+.preview-root .preview-panel {
+    display: none;
+}
+
+.preview-root .panel-empty {
+    display: flex;
+}
+
+@supports selector(:has(*)) {
+    .preview-root .panel-empty {
+        display: none;
+    }
+
+    .preview-root:has(.pp-state-empty:checked) .panel-empty,
+    .preview-root:has(.pp-state-selected:checked) .panel-selected,
+    .preview-root:has(.pp-state-generating:checked) .panel-generating,
+    .preview-root:has(.pp-state-completed:checked) .panel-completed,
+    .preview-root:has(.pp-state-failed:checked) .panel-failed {
+        display: flex;
+    }
+}
+
+/* --- My Creations: style filter panels --- */
+.gallery-root .style-panel {
+    display: none;
+}
+
+.gallery-root .panel-all {
+    display: grid;
+}
+
+@supports selector(:has(*)) {
+    .gallery-root .panel-all {
+        display: none;
+    }
+
+    .gallery-root:has(.f-all:checked) .panel-all,
+    .gallery-root:has(.f-luxury:checked) .panel-luxury,
+    .gallery-root:has(.f-minimal:checked) .panel-minimal,
+    .gallery-root:has(.f-creative:checked) .panel-creative,
+    .gallery-root:has(.f-natural:checked) .panel-natural {
+        display: grid;
+    }
+
+    /* --- My Creations: grid / list layout switch --- */
+    @media (min-width: 768px) {
+        .gallery-root:has(.layout-list:checked) .style-panel {
+            grid-template-columns: 1fr;
+        }
+
+        .gallery-root:has(.layout-list:checked) .creation-card {
+            flex-direction: row;
+            align-items: stretch;
+        }
+
+        .gallery-root:has(.layout-list:checked) .creation-media {
+            width: 17.5rem;
+            aspect-ratio: auto;
+            flex-shrink: 0;
+        }
+
+        .gallery-root:has(.layout-list:checked) .creation-media img {
+            height: 100%;
+        }
+    }
+}

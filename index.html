@@ -1,19 +1,562 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-    <link rel="stylesheet" href="assets/StyleSheet/output.css">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PixelPilot — Turn Product Photos Into Stunning Advertisements</title>
+    <meta name="description" content="PixelPilot is an AI-powered product advertising studio. Transform ordinary product photography into scroll-stopping marketing content.">
+    <link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/output.css">
 </head>
 
 <body>
 
+    <!-- ================= Header ================= -->
+    <header class="sticky top-0 z-40 border-b border-border/40 bg-background/85 backdrop-blur-md">
+        <div class="container-page flex h-16 items-center justify-between gap-4">
+            <a href="index.html" class="flex shrink-0 items-center gap-2.5">
+                <svg class="h-9 w-9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+                    <rect width="48" height="48" rx="13" fill="#B85C38" />
+                    <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9" />
+                    <circle cx="35" cy="12.5" r="3" fill="#E0C097" />
+                </svg>
+                <span class="text-lg font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+            </a>
 
-    <script src="assets/JavaScript/main.js"></script>
+            <nav class="hidden items-center gap-8 md:flex" title="Primary navigation">
+                <a href="index.html" class="top-link">Features</a>
+                <a href="index.html" class="top-link">How It Works</a>
+                <a href="pages/creations.html" class="top-link">Examples</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <label class="icon-btn theme-toggle" title="Toggle theme">
+                    <input type="checkbox" class="pp-theme-input peer sr-only">
+                    <svg class="h-[1.1rem] w-[1.1rem] peer-checked:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                    <svg class="hidden h-[1.1rem] w-[1.1rem] peer-checked:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                </label>
+                <a href="pages/login.html" class="top-link hidden sm:inline-flex">Login</a>
+                <a href="pages/register.html" class="btn btn-primary px-5 py-2.5">Get Started</a>
+            </div>
+        </div>
+
+        <nav class="container-page flex items-center gap-7 overflow-x-auto border-t border-border/40 py-3 no-scrollbar md:hidden" title="Sections">
+            <a href="index.html" class="text-sm font-semibold text-text-secondary">Features</a>
+            <a href="index.html" class="text-sm font-semibold text-text-secondary">How It Works</a>
+            <a href="pages/creations.html" class="text-sm font-semibold text-text-secondary">Examples</a>
+            <a href="pages/login.html" class="text-sm font-semibold text-text-secondary transition-colors hover:text-text">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ================= Hero ================= -->
+        <section class="relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-32 right-[-6rem] h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-72 left-[-8rem] h-80 w-80 rounded-full bg-primary/10 blur-3xl"></div>
+
+            <div class="container-page grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:py-24">
+                <div class="relative">
+                    <span class="badge badge-accent normal-case py-1.5 pl-2 pr-3">
+                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                        </svg>
+                        AI Product Advertising Studio
+                    </span>
+
+                    <h1 class="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl xl:text-6xl">
+                        Turn Product Photos Into <span class="display-accent">Stunning Advertisements.</span>
+                    </h1>
+
+                    <p class="mt-6 max-w-lg text-base leading-relaxed text-text-secondary sm:text-lg">
+                        Create professional product advertising visuals with AI. Transform ordinary product photography into scroll-stopping marketing content.
+                    </p>
+
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+                        <a href="pages/create.html" class="btn btn-primary btn-lg">
+                            Start Creating
+                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a href="pages/creations.html" class="btn btn-outline btn-lg">Explore Examples</a>
+                    </div>
+
+                    <p class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-text-secondary">
+                        <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                                <path d="M12 12v9" />
+                                <path d="m16 16-4-4-4 4" />
+                            </svg> Upload</span>
+                        <span class="h-1 w-1 rounded-full bg-text-secondary/50"></span>
+                        <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg> Customize</span>
+                        <span class="h-1 w-1 rounded-full bg-text-secondary/50"></span>
+                        <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" x2="12" y1="15" y2="3" />
+                            </svg> Download</span>
+                        <span>— no design skills needed.</span>
+                    </p>
+                </div>
+
+                <!-- Hero visual: before / after composition -->
+                <div class="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none lg:justify-self-end">
+                    <div class="pointer-events-none absolute -inset-10 rounded-[3rem] bg-accent/10 blur-3xl"></div>
+
+                    <figure class="relative z-10 m-0 overflow-hidden rounded-3xl border border-border/60 shadow-2xl shadow-black/30">
+                        <img src="src/assets/images/perfume-after.jpg" alt="Luxury AI-generated perfume advertisement with golden lighting and marble pedestal" width="864" height="1152" class="aspect-[4/5] w-full object-cover" fetchpriority="high" decoding="async">
+                        <figcaption class="absolute top-4 left-4">
+                            <span class="badge bg-background/85 text-text ring-1 ring-accent/40 ring-inset backdrop-blur-sm normal-case">After · PixelPilot</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="absolute -bottom-8 -left-3 z-20 m-0 w-36 rotate-[-4deg] overflow-hidden rounded-2xl border border-border/70 bg-surface shadow-2xl shadow-black/40 sm:-left-10 sm:w-44">
+                        <img src="src/assets/images/perfume-before.jpg" alt="Ordinary perfume bottle product photo on a white background" width="864" height="1152" class="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async">
+                        <figcaption class="flex items-center justify-center gap-1.5 border-t border-border/50 bg-surface px-2 py-2 text-[0.65rem] font-bold text-text-secondary">
+                            Before · Your photo
+                        </figcaption>
+                    </figure>
+
+                    <div class="animate-float absolute -top-4 -right-2 z-20 flex items-center gap-2 rounded-2xl border border-accent/30 bg-surface px-4 py-2.5 shadow-xl shadow-black/30 sm:-right-6">
+                        <svg class="h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                        </svg>
+                        <span class="text-xs font-bold">AI Enhanced</span>
+                    </div>
+
+                    <div class="absolute -bottom-5 right-4 z-20 hidden items-center gap-2 rounded-2xl border border-border/60 bg-surface px-4 py-2.5 shadow-xl shadow-black/30 sm:flex">
+                        <svg class="h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" x2="12" y1="15" y2="3" />
+                        </svg>
+                        <span class="text-xs font-bold">Ad copy included</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Features ================= -->
+        <section class="section-pad border-t border-border/30">
+            <div class="container-page">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="eyebrow-label">Features</p>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">Everything you need to advertise like a pro</h2>
+                    <p class="mt-4 text-base leading-relaxed text-text-secondary">From a single product photo to a polished campaign visual — PixelPilot covers the entire workflow.</p>
+                </div>
+
+                <div class="mt-12 grid gap-5 sm:grid-cols-2 sm:mt-16 lg:grid-cols-3">
+                    <article class="card card-hover p-6 sm:p-7">
+                        <span class="empty-icon h-12 w-12">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                                <circle cx="12" cy="13" r="3" />
+                            </svg>
+                        </span>
+                        <h3 class="mt-5 text-lg font-bold">AI Product Photography</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Studio-grade product shots generated by AI — perfect lighting, composition and detail, every single time.</p>
+                    </article>
+
+                    <article class="card card-hover p-6 sm:p-7">
+                        <span class="empty-icon h-12 w-12">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                            </svg>
+                        </span>
+                        <h3 class="mt-5 text-lg font-bold">Intelligent Background Transformation</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Replace plain backdrops with cinematic scenes, studio sweeps or styled sets that match your brand.</p>
+                    </article>
+
+                    <article class="card card-hover p-6 sm:p-7">
+                        <span class="empty-icon h-12 w-12">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </span>
+                        <h3 class="mt-5 text-lg font-bold">Product Identity Preservation</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Your product stays exactly yours — shape, color and details are preserved in every generation.</p>
+                    </article>
+
+                    <article class="card card-hover p-6 sm:p-7">
+                        <span class="empty-icon h-12 w-12">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="4 7 4 4 20 4 20 7" />
+                                <line x1="9" x2="15" y1="20" y2="20" />
+                                <line x1="12" x2="12" y1="4" y2="20" />
+                            </svg>
+                        </span>
+                        <h3 class="mt-5 text-lg font-bold">Advertising Copy Generation</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Pair every visual with ready-to-use headlines, captions and promotional copy for your campaigns.</p>
+                    </article>
+
+                    <article class="card card-hover p-6 sm:p-7">
+                        <span class="empty-icon h-12 w-12">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                            </svg>
+                        </span>
+                        <h3 class="mt-5 text-lg font-bold">Multiple Advertising Styles</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Luxury, minimal, creative or natural — switch between curated visual directions for any brand mood.</p>
+                    </article>
+
+                    <article class="card card-hover p-6 sm:p-7">
+                        <span class="empty-icon h-12 w-12">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </span>
+                        <h3 class="mt-5 text-lg font-bold">High-Quality Visual Output</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Crisp, high-resolution images ready for stores, paid ads and social media — in the exact ratio you need.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= How It Works ================= -->
+        <section class="section-pad border-t border-border/30 bg-surface/20">
+            <div class="container-page">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="eyebrow-label">How It Works</p>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">From photo to advertisement in three steps</h2>
+                    <p class="mt-4 text-base leading-relaxed text-text-secondary">No studio, no photographer, no editing software. Just your product and a few choices.</p>
+                </div>
+
+                <ol class="relative mt-14 grid gap-12 sm:grid-cols-3 sm:gap-8 sm:mt-16">
+                    <span class="pointer-events-none absolute top-8 right-[17%] left-[17%] hidden border-t-2 border-dashed border-border/60 sm:block"></span>
+
+                    <li class="relative">
+                        <div class="flex items-center gap-4">
+                            <span class="flex h-16 w-16 items-center justify-center rounded-2xl border border-border/70 bg-background text-accent shadow-lg shadow-black/10">
+                                <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                                    <path d="M12 12v9" />
+                                    <path d="m16 16-4-4-4 4" />
+                                </svg>
+                            </span>
+                            <span class="ghost-number text-4xl font-extrabold">01</span>
+                        </div>
+                        <h3 class="mt-6 text-lg font-bold">Upload Your Product</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Add a clear photo of your product. PNG, JPG or WEBP up to 5 MB — photographed on any background.</p>
+                    </li>
+
+                    <li class="relative">
+                        <div class="flex items-center gap-4">
+                            <span class="flex h-16 w-16 items-center justify-center rounded-2xl border border-border/70 bg-background text-accent shadow-lg shadow-black/10">
+                                <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="21" x2="14" y1="4" y2="4" />
+                                    <line x1="10" x2="3" y1="4" y2="4" />
+                                    <line x1="21" x2="12" y1="12" y2="12" />
+                                    <line x1="8" x2="3" y1="12" y2="12" />
+                                    <line x1="21" x2="16" y1="20" y2="20" />
+                                    <line x1="12" x2="3" y1="20" y2="20" />
+                                    <line x1="14" x2="14" y1="2" y2="6" />
+                                    <line x1="8" x2="8" y1="10" y2="14" />
+                                    <line x1="16" x2="16" y1="18" y2="22" />
+                                </svg>
+                            </span>
+                            <span class="ghost-number text-4xl font-extrabold">02</span>
+                        </div>
+                        <h3 class="mt-6 text-lg font-bold">Customize Your Advertisement</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">Pick a style, background, color palette and aspect ratio, then describe the mood you are going for.</p>
+                    </li>
+
+                    <li class="relative">
+                        <div class="flex items-center gap-4">
+                            <span class="flex h-16 w-16 items-center justify-center rounded-2xl border border-border/70 bg-background text-accent shadow-lg shadow-black/10">
+                                <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+                                    <path d="m14 7 3 3" />
+                                    <path d="M5 6v4" />
+                                    <path d="M19 14v4" />
+                                    <path d="M10 2v2" />
+                                    <path d="M7 8H3" />
+                                    <path d="M21 16h-4" />
+                                    <path d="M11 3H9" />
+                                </svg>
+                            </span>
+                            <span class="ghost-number text-4xl font-extrabold">03</span>
+                        </div>
+                        <h3 class="mt-6 text-lg font-bold">Generate and Download</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-text-secondary">PixelPilot crafts your advertisement. Compare it with the original, regenerate if you like, and download.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ================= Advertising Styles Showcase ================= -->
+        <section class="section-pad">
+            <div class="container-page">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="eyebrow-label">Advertising Styles</p>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">Find the perfect visual direction</h2>
+                    <p class="mt-4 text-base leading-relaxed text-text-secondary">Four curated styles, each crafted for a different brand personality. Tap a style to try it in the studio.</p>
+                </div>
+
+                <div class="mt-12 grid gap-5 sm:grid-cols-2 sm:mt-16 lg:grid-cols-4">
+                    <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
+                        <img src="src/assets/images/cosmetics-luxury.jpg" alt="Luxury style cosmetics advertisement with golden cinematic lighting" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
+                                    <path d="M5 21h14" />
+                                </svg>
+                                Luxury
+                            </span>
+                            <h3 class="mt-2.5 text-xl font-bold text-white">Luxury</h3>
+                            <p class="mt-1 text-sm text-white/70">Premium, elegant, sophisticated advertising.</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
+                        <img src="src/assets/images/skincare-minimal.jpg" alt="Minimal style skincare advertisement on a warm beige backdrop" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                                    <path d="m3.3 7 8.7 5 8.7-5" />
+                                    <path d="M12 22V12" />
+                                </svg>
+                                Minimal
+                            </span>
+                            <h3 class="mt-2.5 text-xl font-bold text-white">Minimal</h3>
+                            <p class="mt-1 text-sm text-white/70">Clean, simple, modern product photography.</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
+                        <img src="src/assets/images/sneaker-creative.jpg" alt="Creative style sneaker advertisement with colorful paper shapes" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                                    <path d="M9 18h6" />
+                                    <path d="M10 22h4" />
+                                </svg>
+                                Creative
+                            </span>
+                            <h3 class="mt-2.5 text-xl font-bold text-white">Creative</h3>
+                            <p class="mt-1 text-sm text-white/70">Colorful, artistic, eye-catching visuals.</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
+                        <img src="src/assets/images/coffee-natural.jpg" alt="Natural style coffee advertisement with botanical elements" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                </svg>
+                                Natural
+                            </span>
+                            <h3 class="mt-2.5 text-xl font-bold text-white">Natural</h3>
+                            <p class="mt-1 text-sm text-white/70">Organic, botanical, natural environments.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Before & After Showcase ================= -->
+        <section class="section-pad border-t border-border/30 bg-surface/20">
+            <div class="container-page">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="eyebrow-label">Before &amp; After</p>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">Ordinary photo in, advertisement out</h2>
+                    <p class="mt-4 text-base leading-relaxed text-text-secondary">Same product, completely different story. This is what PixelPilot does with a single upload.</p>
+                </div>
+
+                <div class="mt-12 grid items-center gap-6 sm:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+                    <figure class="m-0">
+                        <div class="overflow-hidden rounded-2xl border border-border/70">
+                            <img src="src/assets/images/watch-before.jpg" alt="Plain catalog photo of a wristwatch on a white background" width="864" height="1152" class="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between gap-3">
+                            <span class="text-sm font-bold text-text-secondary">Before</span>
+                            <span class="text-xs text-text-secondary">Ordinary product photo</span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-xl shadow-primary/30 ring-4 ring-background">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </div>
+
+                    <figure class="m-0">
+                        <div class="overflow-hidden rounded-2xl border border-accent/40 shadow-xl shadow-black/20">
+                            <img src="src/assets/images/watch-after.jpg" alt="Premium AI-generated watch advertisement with dramatic warm lighting" width="864" height="1152" class="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                            <span class="flex items-center gap-1.5 text-sm font-bold text-text"><span class="h-2 w-2 rounded-full bg-primary"></span>After</span>
+                            <span class="text-xs text-text-secondary">PixelPilot advertisement</span>
+                        </figcaption>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="badge badge-accent normal-case">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                                Studio-grade lighting
+                            </span>
+                            <span class="badge badge-accent normal-case">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                                Premium backdrop
+                            </span>
+                            <span class="badge badge-accent normal-case">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                                Brand-ready composition
+                            </span>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Final CTA ================= -->
+        <section class="section-pad">
+            <div class="container-page">
+                <div class="relative overflow-hidden rounded-3xl border border-border/60 bg-surface/35 px-6 py-16 text-center sm:px-12 sm:py-20">
+                    <div class="pointer-events-none absolute -top-28 left-1/2 h-72 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
+
+                    <h2 class="relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">Your Next Great Advertisement <span class="display-accent">Starts Here.</span></h2>
+                    <p class="relative mx-auto mt-5 max-w-xl text-base leading-relaxed text-text-secondary">Upload your first product photo and see the difference professional advertising visuals make for your shop.</p>
+                    <a href="pages/register.html" class="btn btn-primary btn-lg relative mt-9">
+                        Get Started
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="border-t border-border/40 bg-surface/20">
+        <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+            <div>
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <svg class="h-9 w-9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <rect width="48" height="48" rx="13" fill="#B85C38" />
+                        <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9" />
+                        <circle cx="35" cy="12.5" r="3" fill="#E0C097" />
+                    </svg>
+                    <span class="text-lg font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+                </a>
+                <p class="mt-4 max-w-xs text-sm leading-relaxed text-text-secondary">AI-powered product advertising studio helping small businesses turn ordinary product photos into professional marketing visuals.</p>
+                <div class="mt-6 flex items-center gap-1.5">
+                    <a href="#" class="icon-btn" title="PixelPilot on GitHub">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                    </a>
+                    <a href="#" class="icon-btn" title="PixelPilot on X">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.1 3.6 4.7c2.2 2.7 5.6 4.4 9.4 4.7-.8-2.5.6-5.3 3-6.5 2.2-1.1 4.9-.3 6 1.1z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="icon-btn" title="PixelPilot on Instagram">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" class="icon-btn" title="PixelPilot on LinkedIn">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <nav title="Product">
+                <h3 class="text-xs font-extrabold tracking-[0.18em] text-text uppercase">Product</h3>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li><a href="index.html" class="top-link">Features</a></li>
+                    <li><a href="index.html" class="top-link">How It Works</a></li>
+                    <li><a href="pages/creations.html" class="top-link">Examples</a></li>
+                    <li><a href="pages/create.html" class="top-link">Create Studio</a></li>
+                </ul>
+            </nav>
+
+            <nav title="Account">
+                <h3 class="text-xs font-extrabold tracking-[0.18em] text-text uppercase">Account</h3>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li><a href="pages/login.html" class="top-link">Login</a></li>
+                    <li><a href="pages/register.html" class="top-link">Get Started</a></li>
+                    <li><a href="pages/dashboard.html" class="top-link">Dashboard</a></li>
+                    <li><a href="pages/account.html" class="top-link">Account &amp; Usage</a></li>
+                </ul>
+            </nav>
+
+            <nav title="Studio">
+                <h3 class="text-xs font-extrabold tracking-[0.18em] text-text uppercase">Studio</h3>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li><a href="pages/dashboard.html" class="top-link">My Dashboard</a></li>
+                    <li><a href="pages/creations.html" class="top-link">My Creations</a></li>
+                    <li><a href="pages/create.html" class="top-link">New Advertisement</a></li>
+                    <li><a href="pages/account.html" class="top-link">Usage &amp; Limits</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="border-t border-border/40">
+            <div class="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-text-secondary sm:flex-row">
+                <p>© -- PixelPilot. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="transition-colors hover:text-text">Privacy Policy</a>
+                    <a href="#" class="transition-colors hover:text-text">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
 </body>
 
 </html>

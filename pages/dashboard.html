@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard — PixelPilot</title>
+    <meta name="description" content="Your PixelPilot dashboard — usage overview, quick actions and recent creations.">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../src/css/output.css">
+</head>
+<body class="min-h-screen">
+
+    <!-- ================= Sidebar (desktop) ================= -->
+    <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border/40 lg:bg-surface/20">
+        <div class="flex h-16 shrink-0 items-center border-b border-border/40 px-6">
+            <a href="../index.html" class="flex items-center gap-2.5">
+                <svg class="h-9 w-9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                    <rect width="48" height="48" rx="13" fill="#B85C38"/>
+                    <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9"/>
+                    <circle cx="35" cy="12.5" r="3" fill="#E0C097"/>
+                </svg>
+                <span class="text-lg font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+            </a>
+        </div>
+
+        <nav class="flex-1 space-y-1 overflow-y-auto px-4 py-6" title="Studio navigation">
+            <p class="px-3 pb-2 text-[0.65rem] font-extrabold tracking-[0.16rem] text-text-secondary/70 uppercase">Studio</p>
+            <a href="dashboard.html" class="side-link side-link-active" title="Dashboard">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a href="create.html" class="side-link" title="Create Studio">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+                Create Studio
+            </a>
+            <a href="creations.html" class="side-link" title="My Creations">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                My Creations
+            </a>
+            <a href="account.html" class="side-link" title="Account & Usage">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                Account &amp; Usage
+            </a>
+
+            <div class="mx-3 my-5 h-px bg-border/50"></div>
+
+            <p class="px-3 pb-2 text-[0.65rem] font-extrabold tracking-[0.16rem] text-text-secondary/70 uppercase">Website</p>
+            <a href="../index.html" class="side-link" title="Back to website">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                Back to Website
+            </a>
+        </nav>
+
+        <div class="border-t border-border/40 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-surface/40 p-3">
+                <span class="avatar">
+                    <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-bold">--</span>
+                    <span class="block truncate text-xs text-text-secondary">--</span>
+                </span>
+                <a href="login.html" class="icon-btn h-8 w-8" title="Sign out">
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= Main column ================= -->
+    <div class="flex min-h-screen flex-col lg:pl-64">
+
+        <!-- Topbar -->
+        <header class="sticky top-0 z-30 border-b border-border/40 bg-background/85 backdrop-blur-md">
+            <div class="flex h-16 items-center gap-4 px-4 sm:px-6 lg:px-8">
+                <a href="../index.html" class="flex items-center gap-2 lg:hidden">
+                    <svg class="h-8 w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <rect width="48" height="48" rx="13" fill="#B85C38"/>
+                        <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9"/>
+                        <circle cx="35" cy="12.5" r="3" fill="#E0C097"/>
+                    </svg>
+                    <span class="text-base font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+                </a>
+
+                <nav class="hidden items-center gap-2 text-sm font-medium text-text-secondary lg:flex" title="Breadcrumb">
+                    <a href="../index.html" class="transition-colors hover:text-text">PixelPilot</a>
+                    <svg class="h-3.5 w-3.5 opacity-60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    <span class="font-bold text-text">Dashboard</span>
+                </nav>
+
+                <span class="text-sm font-bold text-text-secondary lg:hidden">Dashboard</span>
+
+                <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+                    <span class="icon-btn" title="Notifications">
+                        <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-accent"></span>
+                    </span>
+
+                    <label class="icon-btn theme-toggle" title="Toggle theme">
+                        <input type="checkbox" class="pp-theme-input peer sr-only">
+                        <svg class="h-[1.1rem] w-[1.1rem] peer-checked:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <svg class="hidden h-[1.1rem] w-[1.1rem] peer-checked:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </label>
+
+                    <details class="relative">
+                        <summary class="flex cursor-pointer items-center gap-2.5 rounded-xl p-1.5 transition-colors hover:bg-surface/40">
+                            <span class="avatar">
+                                <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <span class="hidden text-sm font-bold sm:block">--</span>
+                            <svg class="hidden h-4 w-4 text-text-secondary sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <div class="absolute right-0 mt-2 w-60 rounded-2xl border border-border/70 bg-surface p-2 shadow-2xl shadow-black/30">
+                            <div class="mb-1.5 border-b border-border/50 px-3 py-2.5">
+                                <p class="truncate text-sm font-bold">--</p>
+                                <p class="mt-0.5 truncate text-xs text-text-secondary">--</p>
+                            </div>
+                            <a href="account.html" class="menu-item">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Profile &amp; Usage
+                            </a>
+                            <a href="../index.html" class="menu-item">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                Back to Website
+                            </a>
+                            <div class="my-1 h-px bg-border/50"></div>
+                            <a href="login.html" class="menu-item">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                                Sign out
+                            </a>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Mobile navigation strip -->
+            <nav class="flex gap-2 overflow-x-auto border-t border-border/40 px-4 py-2.5 no-scrollbar lg:hidden" title="Studio navigation">
+                <a href="dashboard.html" class="nav-pill nav-pill-active">Dashboard</a>
+                <a href="create.html" class="nav-pill">Create Studio</a>
+                <a href="creations.html" class="nav-pill">My Creations</a>
+                <a href="account.html" class="nav-pill">Account &amp; Usage</a>
+            </nav>
+        </header>
+
+        <main class="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
+            <div class="mx-auto max-w-6xl 2xl:max-w-7xl">
+
+                <!-- ================= Welcome ================= -->
+                <section class="relative overflow-hidden rounded-2xl border border-border/70 bg-surface">
+                    <div class="grid lg:grid-cols-[1.15fr_0.85fr]">
+                        <div class="p-6 sm:p-8 lg:p-10">
+                            <span class="badge badge-accent normal-case py-1.5 pl-2.5 pr-3">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                                Overview
+                            </span>
+                            <h1 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">Welcome back, --</h1>
+                            <p class="mt-2.5 max-w-md text-sm leading-relaxed text-text-secondary sm:text-base">Ready to create something amazing today?</p>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <a href="create.html" class="btn btn-primary btn-md">
+                                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                    Create New Advertisement
+                                </a>
+                                <a href="creations.html" class="btn btn-outline btn-md">Browse Creations</a>
+                            </div>
+                        </div>
+                        <figure class="relative m-0 hidden border-l border-border/40 lg:block">
+                            <img src="../src/assets/images/perfume-after.jpg" alt="Example AI-generated luxury perfume advertisement" width="864" height="1152" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+                            <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- ================= Usage overview ================= -->
+                <section class="mt-8 sm:mt-10">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="text-lg font-extrabold tracking-tight">Usage Overview</h2>
+                        <a href="account.html" class="link-accent inline-flex items-center gap-1 text-xs">
+                            View full usage
+                            <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                        <article class="card card-hover p-5">
+                            <div class="flex items-start justify-between">
+                                <span class="empty-icon h-10 w-10">
+                                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                </span>
+                                <span class="group relative">
+                                    <svg class="h-4 w-4 cursor-help text-text-secondary/70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                    <span class="pp-tooltip pp-tooltip-end">Usage resets every day at midnight.</span>
+                                </span>
+                            </div>
+                            <p class="mt-4 text-sm font-medium text-text-secondary">Images Generated Today</p>
+                            <p class="mt-1 text-2xl font-extrabold">--</p>
+                            <div class="progress-track mt-3.5"><span class="progress-fill w-0"></span></div>
+                            <p class="mt-2.5 text-xs text-text-secondary">Daily limit: 3 generations</p>
+                        </article>
+
+                        <article class="card card-hover p-5">
+                            <div class="flex items-start justify-between">
+                                <span class="empty-icon h-10 w-10">
+                                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+                                </span>
+                                <span class="group relative">
+                                    <svg class="h-4 w-4 cursor-help text-text-secondary/70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                    <span class="pp-tooltip pp-tooltip-end">Provisional limit: 3 image generations per day.</span>
+                                </span>
+                            </div>
+                            <p class="mt-4 text-sm font-medium text-text-secondary">Remaining Image Generations</p>
+                            <p class="mt-1 text-2xl font-extrabold">--</p>
+                            <div class="progress-track mt-3.5"><span class="progress-fill w-0"></span></div>
+                            <p class="mt-2.5 text-xs text-text-secondary">of 3 available today</p>
+                        </article>
+
+                        <article class="card card-hover p-5">
+                            <div class="flex items-start justify-between">
+                                <span class="empty-icon h-10 w-10">
+                                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                </span>
+                                <span class="group relative">
+                                    <svg class="h-4 w-4 cursor-help text-text-secondary/70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                    <span class="pp-tooltip pp-tooltip-end">Provisional limit: 10 text-generation requests per day.</span>
+                                </span>
+                            </div>
+                            <p class="mt-4 text-sm font-medium text-text-secondary">Text Requests Remaining</p>
+                            <p class="mt-1 text-2xl font-extrabold">--</p>
+                            <div class="progress-track mt-3.5"><span class="progress-fill w-0"></span></div>
+                            <p class="mt-2.5 text-xs text-text-secondary">of 10 available today</p>
+                        </article>
+
+                        <article class="card card-hover p-5">
+                            <div class="flex items-start justify-between">
+                                <span class="empty-icon h-10 w-10">
+                                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                                </span>
+                                <span class="group relative">
+                                    <svg class="h-4 w-4 cursor-help text-text-secondary/70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                    <span class="pp-tooltip pp-tooltip-end">Up to 20 saved images on the provisional plan.</span>
+                                </span>
+                            </div>
+                            <p class="mt-4 text-sm font-medium text-text-secondary">Total Saved Creations</p>
+                            <p class="mt-1 text-2xl font-extrabold">--</p>
+                            <div class="progress-track mt-3.5"><span class="progress-fill w-0"></span></div>
+                            <p class="mt-2.5 text-xs text-text-secondary">of 20 saved images allowed</p>
+                        </article>
+                    </div>
+
+                    <div class="card mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+                        <p class="text-xs font-extrabold tracking-[0.14rem] text-text-secondary uppercase">Provisional plan limits</p>
+                        <span class="inline-flex items-center gap-2 text-xs font-semibold">
+                            <svg class="h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                            3 image generations per day
+                        </span>
+                        <span class="inline-flex items-center gap-2 text-xs font-semibold">
+                            <svg class="h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            10 text-generation requests per day
+                        </span>
+                        <span class="inline-flex items-center gap-2 text-xs font-semibold">
+                            <svg class="h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                            20 saved images
+                        </span>
+                    </div>
+                </section>
+
+                <!-- ================= Quick actions ================= -->
+                <section class="mt-8 sm:mt-10">
+                    <h2 class="text-lg font-extrabold tracking-tight">Quick Actions</h2>
+                    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                        <a href="create.html" class="card card-elevate group flex items-center gap-4 p-5">
+                            <span class="empty-icon h-12 w-12 shrink-0">
+                                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-bold">Create Advertisement</span>
+                                <span class="mt-1 block text-xs leading-relaxed text-text-secondary">Start a new generation from a product photo</span>
+                            </span>
+                            <svg class="ml-auto h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-1 group-hover:text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </a>
+
+                        <a href="creations.html" class="card card-elevate group flex items-center gap-4 p-5">
+                            <span class="empty-icon h-12 w-12 shrink-0">
+                                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-bold">Browse Creations</span>
+                                <span class="mt-1 block text-xs leading-relaxed text-text-secondary">Manage your generated advertisements</span>
+                            </span>
+                            <svg class="ml-auto h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-1 group-hover:text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </a>
+
+                        <a href="account.html" class="card card-elevate group flex items-center gap-4 p-5">
+                            <span class="empty-icon h-12 w-12 shrink-0">
+                                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-bold">View Usage</span>
+                                <span class="mt-1 block text-xs leading-relaxed text-text-secondary">Check quotas, limits and profile settings</span>
+                            </span>
+                            <svg class="ml-auto h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-1 group-hover:text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ================= Recent creations ================= -->
+                <section class="mt-8 sm:mt-10">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="text-lg font-extrabold tracking-tight">Recent Creations</h2>
+                        <a href="creations.html" class="link-accent inline-flex items-center gap-1 text-xs">
+                            View All
+                            <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <article class="creation-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-surface/30 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-black/20">
+                            <div class="creation-media relative aspect-[4/5] overflow-hidden">
+                                <img src="../src/assets/images/perfume-after.jpg" alt="AI-generated luxury perfume advertisement" width="864" height="1152" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                                <span class="badge badge-accent absolute top-3 left-3 bg-background/85 normal-case backdrop-blur-sm">Luxury</span>
+                            </div>
+                            <div class="flex flex-1 items-start justify-between gap-2 p-4">
+                                <div class="min-w-0">
+                                    <h3 class="truncate text-sm font-bold">--</h3>
+                                    <p class="mt-1 text-xs text-text-secondary">Created on --</p>
+                                </div>
+                                <div class="flex shrink-0 items-center gap-1">
+                                    <button type="button" class="icon-btn h-8 w-8" title="View creation">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                    <button type="button" class="icon-btn h-8 w-8" title="Download creation">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="creation-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-surface/30 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-black/20">
+                            <div class="creation-media relative aspect-[4/5] overflow-hidden">
+                                <img src="../src/assets/images/cosmetics-luxury.jpg" alt="AI-generated luxury cosmetics advertisement" width="864" height="1152" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                                <span class="badge badge-accent absolute top-3 left-3 bg-background/85 normal-case backdrop-blur-sm">Luxury</span>
+                            </div>
+                            <div class="flex flex-1 items-start justify-between gap-2 p-4">
+                                <div class="min-w-0">
+                                    <h3 class="truncate text-sm font-bold">--</h3>
+                                    <p class="mt-1 text-xs text-text-secondary">Created on --</p>
+                                </div>
+                                <div class="flex shrink-0 items-center gap-1">
+                                    <button type="button" class="icon-btn h-8 w-8" title="View creation">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                    <button type="button" class="icon-btn h-8 w-8" title="Download creation">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="creation-card group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-surface/30 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-black/20">
+                            <div class="creation-media relative aspect-[4/5] overflow-hidden">
+                                <img src="../src/assets/images/sneaker-creative.jpg" alt="AI-generated creative sneaker advertisement" width="864" height="1152" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                                <span class="badge badge-accent absolute top-3 left-3 bg-background/85 normal-case backdrop-blur-sm">Creative</span>
+                            </div>
+                            <div class="flex flex-1 items-start justify-between gap-2 p-4">
+                                <div class="min-w-0">
+                                    <h3 class="truncate text-sm font-bold">--</h3>
+                                    <p class="mt-1 text-xs text-text-secondary">Created on --</p>
+                                </div>
+                                <div class="flex shrink-0 items-center gap-1">
+                                    <button type="button" class="icon-btn h-8 w-8" title="View creation">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                    <button type="button" class="icon-btn h-8 w-8" title="Download creation">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Loading state example -->
+                        <article class="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-surface/30">
+                            <div class="skeleton relative aspect-[4/5] rounded-none">
+                                <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-background/70 px-2.5 py-1 text-[0.68rem] font-bold text-text-secondary backdrop-blur-sm">
+                                    <span class="animate-dot h-1.5 w-1.5 rounded-full bg-primary"></span>
+                                    Loading
+                                </span>
+                            </div>
+                            <div class="space-y-2.5 p-4">
+                                <div class="skeleton h-4 w-2/3"></div>
+                                <div class="skeleton h-3 w-1/2"></div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="border-t border-border/40 px-4 py-5 sm:px-6 lg:px-8">
+            <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-xs text-text-secondary 2xl:max-w-7xl">
+                <p>© -- PixelPilot. All rights reserved.</p>
+                <p>AI-powered product advertising studio</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

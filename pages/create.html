@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Advertisement — PixelPilot</title>
+    <meta name="description" content="PixelPilot Create Studio — transform your product photo into a professional advertising visual.">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../src/css/output.css">
+</head>
+<body class="min-h-screen">
+
+    <!-- ================= Sidebar (desktop) ================= -->
+    <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border/40 lg:bg-surface/20">
+        <div class="flex h-16 shrink-0 items-center border-b border-border/40 px-6">
+            <a href="../index.html" class="flex items-center gap-2.5">
+                <svg class="h-9 w-9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                    <rect width="48" height="48" rx="13" fill="#B85C38"/>
+                    <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9"/>
+                    <circle cx="35" cy="12.5" r="3" fill="#E0C097"/>
+                </svg>
+                <span class="text-lg font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+            </a>
+        </div>
+
+        <nav class="flex-1 space-y-1 overflow-y-auto px-4 py-6" title="Studio navigation">
+            <p class="px-3 pb-2 text-[0.65rem] font-extrabold tracking-[0.16rem] text-text-secondary/70 uppercase">Studio</p>
+            <a href="dashboard.html" class="side-link" title="Dashboard">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a href="create.html" class="side-link side-link-active" title="Create Studio">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+                Create Studio
+            </a>
+            <a href="creations.html" class="side-link" title="My Creations">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                My Creations
+            </a>
+            <a href="account.html" class="side-link" title="Account & Usage">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                Account &amp; Usage
+            </a>
+
+            <div class="mx-3 my-5 h-px bg-border/50"></div>
+
+            <p class="px-3 pb-2 text-[0.65rem] font-extrabold tracking-[0.16rem] text-text-secondary/70 uppercase">Website</p>
+            <a href="../index.html" class="side-link" title="Back to website">
+                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                Back to Website
+            </a>
+        </nav>
+
+        <div class="border-t border-border/40 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-surface/40 p-3">
+                <span class="avatar">
+                    <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-bold">--</span>
+                    <span class="block truncate text-xs text-text-secondary">--</span>
+                </span>
+                <a href="login.html" class="icon-btn h-8 w-8" title="Sign out">
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= Main column ================= -->
+    <div class="flex min-h-screen flex-col lg:pl-64">
+
+        <!-- Topbar -->
+        <header class="sticky top-0 z-30 border-b border-border/40 bg-background/85 backdrop-blur-md">
+            <div class="flex h-16 items-center gap-4 px-4 sm:px-6 lg:px-8">
+                <a href="../index.html" class="flex items-center gap-2 lg:hidden">
+                    <svg class="h-8 w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <rect width="48" height="48" rx="13" fill="#B85C38"/>
+                        <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9"/>
+                        <circle cx="35" cy="12.5" r="3" fill="#E0C097"/>
+                    </svg>
+                    <span class="text-base font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
+                </a>
+
+                <nav class="hidden items-center gap-2 text-sm font-medium text-text-secondary lg:flex" title="Breadcrumb">
+                    <a href="../index.html" class="transition-colors hover:text-text">PixelPilot</a>
+                    <svg class="h-3.5 w-3.5 opacity-60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    <a href="dashboard.html" class="transition-colors hover:text-text">Dashboard</a>
+                    <svg class="h-3.5 w-3.5 opacity-60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    <span class="font-bold text-text">Create Studio</span>
+                </nav>
+
+                <span class="text-sm font-bold text-text-secondary lg:hidden">Create Studio</span>
+
+                <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+                    <span class="icon-btn" title="Notifications">
+                        <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-accent"></span>
+                    </span>
+
+                    <label class="icon-btn theme-toggle" title="Toggle theme">
+                        <input type="checkbox" class="pp-theme-input peer sr-only">
+                        <svg class="h-[1.1rem] w-[1.1rem] peer-checked:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <svg class="hidden h-[1.1rem] w-[1.1rem] peer-checked:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </label>
+
+                    <details class="relative">
+                        <summary class="flex cursor-pointer items-center gap-2.5 rounded-xl p-1.5 transition-colors hover:bg-surface/40">
+                            <span class="avatar">
+                                <svg class="h-[1.1rem] w-[1.1rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <span class="hidden text-sm font-bold sm:block">--</span>
+                            <svg class="hidden h-4 w-4 text-text-secondary sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <div class="absolute right-0 mt-2 w-60 rounded-2xl border border-border/70 bg-surface p-2 shadow-2xl shadow-black/30">
+                            <div class="mb-1.5 border-b border-border/50 px-3 py-2.5">
+                                <p class="truncate text-sm font-bold">--</p>
+                                <p class="mt-0.5 truncate text-xs text-text-secondary">--</p>
+                            </div>
+                            <a href="account.html" class="menu-item">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Profile &amp; Usage
+                            </a>
+                            <a href="../index.html" class="menu-item">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                Back to Website
+                            </a>
+                            <div class="my-1 h-px bg-border/50"></div>
+                            <a href="login.html" class="menu-item">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                                Sign out
+                            </a>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Mobile navigation strip -->
+            <nav class="flex gap-2 overflow-x-auto border-t border-border/40 px-4 py-2.5 no-scrollbar lg:hidden" title="Studio navigation">
+                <a href="dashboard.html" class="nav-pill">Dashboard</a>
+                <a href="create.html" class="nav-pill nav-pill-active">Create Studio</a>
+                <a href="creations.html" class="nav-pill">My Creations</a>
+                <a href="account.html" class="nav-pill">Account &amp; Usage</a>
+            </nav>
+        </header>
+
+        <main class="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
+            <div class="mx-auto max-w-6xl 2xl:max-w-7xl">
+
+                <!-- ================= Page header ================= -->
+                <header>
+                    <a href="dashboard.html" class="inline-flex items-center gap-2 text-sm font-semibold text-text-secondary transition-colors hover:text-text">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                        Back to Dashboard
+                    </a>
+                    <h1 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">Create Advertisement</h1>
+                    <p class="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">Transform your product photo into a professional advertising visual.</p>
+                </header>
+
+                <!-- ================= Workspace ================= -->
+                <div class="mt-6 grid items-start gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_440px]">
+
+                    <!-- ============ Left: configuration form ============ -->
+                    <form action="#" class="space-y-5 lg:space-y-6">
+
+                        <!-- Section 1: Product image upload -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">1</span>
+                                <h2 class="text-base font-bold">Product Image Upload</h2>
+                            </div>
+
+                            <div class="upload-zone mt-5">
+                                <span class="empty-icon h-14 w-14">
+                                    <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+                                </span>
+                                <h3 class="text-base font-bold">Upload Your Product Image</h3>
+                                <p class="text-sm text-text-secondary">Drag and drop your image here</p>
+                                <button type="button" class="btn btn-primary btn-sm mt-1.5">Browse Files</button>
+                                <p class="text-xs text-text-secondary">PNG, JPG or WEBP · Maximum file size 5 MB</p>
+                            </div>
+
+                            <p class="mt-4 flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                Upload component states
+                            </p>
+
+                            <div class="mt-2.5 grid gap-3 sm:grid-cols-2">
+                                <!-- Selected state -->
+                                <div class="flex items-center gap-3 rounded-2xl border border-primary/50 bg-primary/10 p-3">
+                                    <img src="../src/assets/images/perfume-before.jpg" alt="Selected product image preview" width="864" height="1152" class="h-14 w-14 shrink-0 rounded-xl object-cover" loading="lazy" decoding="async">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="flex items-center gap-1.5 text-xs font-bold">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+                                            Image selected
+                                        </p>
+                                        <p class="mt-1 truncate text-xs text-text-secondary">--</p>
+                                    </div>
+                                    <div class="flex shrink-0 gap-1">
+                                        <button type="button" class="icon-btn h-8 w-8" title="Replace image">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                        </button>
+                                        <button type="button" class="icon-btn h-8 w-8" title="Remove image">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Uploading state -->
+                                <div class="flex items-center gap-3 rounded-2xl border border-border/70 bg-surface/25 p-3">
+                                    <span class="relative block h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                                        <img src="../src/assets/images/perfume-before.jpg" alt="" width="864" height="1152" class="h-14 w-14 object-cover opacity-50" loading="lazy" decoding="async">
+                                        <span class="absolute inset-0 flex items-center justify-center text-text-secondary">
+                                            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+                                        </span>
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="flex items-center gap-1.5 text-xs font-bold">
+                                            <span class="animate-dot h-1.5 w-1.5 rounded-full bg-primary"></span>
+                                            Uploading image…
+                                        </p>
+                                        <div class="progress-track progress-indeterminate mt-2.5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 2: Product information -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">2</span>
+                                <h2 class="text-base font-bold">Product Information</h2>
+                            </div>
+
+                            <div class="mt-5 grid gap-5">
+                                <label class="block">
+                                    <span class="field-text">Product Name</span>
+                                    <input type="text" name="product-name" class="input-field" placeholder="--">
+                                </label>
+
+                                <label class="block">
+                                    <span class="field-text">Product Category</span>
+                                    <select name="product-category" class="select-field">
+                                        <option selected>--</option>
+                                        <option value="fragrance">Fragrance &amp; Beauty</option>
+                                        <option value="skincare">Skincare</option>
+                                        <option value="cosmetics">Cosmetics</option>
+                                        <option value="fashion">Fashion &amp; Footwear</option>
+                                        <option value="watches">Watches &amp; Jewelry</option>
+                                        <option value="food">Food &amp; Beverage</option>
+                                        <option value="home">Home &amp; Living</option>
+                                        <option value="electronics">Consumer Electronics</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </label>
+
+                                <label class="block">
+                                    <span class="field-text">Product Description</span>
+                                    <textarea name="product-description" class="textarea-field" placeholder="--"></textarea>
+                                    <span class="field-hint">Describe materials, colors and key features so the AI can preserve them.</span>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Section 3: Advertising style -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">3</span>
+                                <h2 class="text-base font-bold">Advertising Style</h2>
+                            </div>
+
+                            <div class="mt-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+                                <label class="relative block">
+                                    <input type="radio" name="ad-style" class="peer sr-only" checked title="Luxury style">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/cosmetics-luxury.jpg" alt="Luxury advertising style example" width="864" height="1152" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3.5">
+                                            <h3 class="text-sm font-bold">Luxury</h3>
+                                            <p class="mt-1 text-[0.7rem] leading-snug text-text-secondary">Premium, elegant, sophisticated advertising.</p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-style" class="peer sr-only" title="Minimal style">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/skincare-minimal.jpg" alt="Minimal advertising style example" width="864" height="1152" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3.5">
+                                            <h3 class="text-sm font-bold">Minimal</h3>
+                                            <p class="mt-1 text-[0.7rem] leading-snug text-text-secondary">Clean, simple, modern product photography.</p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-style" class="peer sr-only" title="Creative style">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/sneaker-creative.jpg" alt="Creative advertising style example" width="864" height="1152" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3.5">
+                                            <h3 class="text-sm font-bold">Creative</h3>
+                                            <p class="mt-1 text-[0.7rem] leading-snug text-text-secondary">Colorful, artistic, eye-catching visuals.</p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-style" class="peer sr-only" title="Natural style">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/coffee-natural.jpg" alt="Natural advertising style example" width="864" height="1152" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3.5">
+                                            <h3 class="text-sm font-bold">Natural</h3>
+                                            <p class="mt-1 text-[0.7rem] leading-snug text-text-secondary">Organic, botanical, natural environments.</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Section 4: Background preferences -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">4</span>
+                                <h2 class="text-base font-bold">Background Preferences</h2>
+                            </div>
+
+                            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                <label class="relative block">
+                                    <input type="radio" name="ad-background" class="peer sr-only" checked title="Studio background">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/bg-studio.jpg" alt="Studio background scene" width="1024" height="1024" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3">
+                                            <h3 class="text-xs font-bold">Studio</h3>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-background" class="peer sr-only" title="Nature background">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/bg-nature.jpg" alt="Nature background scene" width="1024" height="1024" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3">
+                                            <h3 class="text-xs font-bold">Nature</h3>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-background" class="peer sr-only" title="Luxury interior background">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/bg-interior.jpg" alt="Luxury interior background scene" width="1024" height="1024" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3">
+                                            <h3 class="text-xs font-bold">Luxury Interior</h3>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-background" class="peer sr-only" title="Minimal background">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/bg-minimal.jpg" alt="Minimal background scene" width="1024" height="1024" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3">
+                                            <h3 class="text-xs font-bold">Minimal Background</h3>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-background" class="peer sr-only" title="Outdoor background">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <img src="../src/assets/images/bg-outdoor.jpg" alt="Outdoor background scene" width="1024" height="1024" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                                        <div class="p-3">
+                                            <h3 class="text-xs font-bold">Outdoor</h3>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-background" class="peer sr-only" title="Custom background">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card overflow-hidden">
+                                        <span class="flex aspect-[4/3] w-full items-center justify-center bg-accent/10 text-accent">
+                                            <svg class="h-8 w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                        </span>
+                                        <div class="p-3">
+                                            <h3 class="text-xs font-bold">Custom</h3>
+                                            <p class="mt-0.5 text-[0.65rem] leading-snug text-text-secondary">Describe your own backdrop</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Section 5: Color palette -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">5</span>
+                                <h2 class="text-base font-bold">Color Palette</h2>
+                            </div>
+
+                            <p class="field-text mt-5">Curated combinations</p>
+                            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                                <label class="relative block">
+                                    <input type="radio" name="ad-palette" class="peer sr-only" checked title="Terracotta Studio palette">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card p-3.5">
+                                        <div class="flex gap-1.5">
+                                            <span class="h-7 w-7 rounded-full" style="background:#B85C38" title="#B85C38"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#E0C097" title="#E0C097"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#5C3D2E" title="#5C3D2E"></span>
+                                        </div>
+                                        <h3 class="mt-2.5 text-xs font-bold">Terracotta Studio</h3>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-palette" class="peer sr-only" title="Sand and Cream palette">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card p-3.5">
+                                        <div class="flex gap-1.5">
+                                            <span class="h-7 w-7 rounded-full" style="background:#E3CAA5" title="#E3CAA5"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#FFFBE9" title="#FFFBE9"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#AD8B73" title="#AD8B73"></span>
+                                        </div>
+                                        <h3 class="mt-2.5 text-xs font-bold">Sand &amp; Cream</h3>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-palette" class="peer sr-only" title="Golden Hour palette">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card p-3.5">
+                                        <div class="flex gap-1.5">
+                                            <span class="h-7 w-7 rounded-full" style="background:#D9975B" title="#D9975B"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#F2C57C" title="#F2C57C"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#8A5A44" title="#8A5A44"></span>
+                                        </div>
+                                        <h3 class="mt-2.5 text-xs font-bold">Golden Hour</h3>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-palette" class="peer sr-only" title="Botanical palette">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card p-3.5">
+                                        <div class="flex gap-1.5">
+                                            <span class="h-7 w-7 rounded-full" style="background:#3F5E4A" title="#3F5E4A"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#A8B98F" title="#A8B98F"></span>
+                                            <span class="h-7 w-7 rounded-full" style="background:#2D2424" title="#2D2424"></span>
+                                        </div>
+                                        <h3 class="mt-2.5 text-xs font-bold">Botanical</h3>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <p class="field-text mt-6">Individual swatches</p>
+                            <div class="flex flex-wrap items-center gap-3.5">
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" checked title="Swatch #B85C38">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#B85C38"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #E0C097">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#E0C097"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #CEAB93">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#CEAB93"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #AD8B73">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#AD8B73"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #5C3D2E">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#5C3D2E"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #3F5E4A">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#3F5E4A"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #D9975B">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#D9975B"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Swatch #2D2424">
+                                    <span class="swatch-ring block h-8 w-8 rounded-full" style="background:#2D2424"></span>
+                                </label>
+                                <label class="relative block">
+                                    <input type="radio" name="ad-swatch" class="peer sr-only" title="Custom color">
+                                    <span class="swatch-ring flex h-8 w-8 items-center justify-center rounded-full border-2 border-dashed border-text-secondary/60 text-text-secondary" title="Custom color">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                    </span>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Section 6: Aspect ratio -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">6</span>
+                                <h2 class="text-base font-bold">Aspect Ratio</h2>
+                            </div>
+
+                            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+                                <label class="relative block">
+                                    <input type="radio" name="ad-ratio" class="peer sr-only" checked title="1:1 Square">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card flex flex-col items-center gap-2.5 p-4">
+                                        <span class="flex h-14 items-center justify-center">
+                                            <span class="h-12 w-12 rounded-md border-2 border-current"></span>
+                                        </span>
+                                        <span class="text-xs font-bold">1:1</span>
+                                        <span class="-mt-1.5 text-[0.7rem] text-text-secondary">Square</span>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-ratio" class="peer sr-only" title="4:5 Portrait">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card flex flex-col items-center gap-2.5 p-4">
+                                        <span class="flex h-14 items-center justify-center">
+                                            <span class="h-12 w-[38px] rounded-md border-2 border-current"></span>
+                                        </span>
+                                        <span class="text-xs font-bold">4:5</span>
+                                        <span class="-mt-1.5 text-[0.7rem] text-text-secondary">Portrait</span>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-ratio" class="peer sr-only" title="3:4 Portrait">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card flex flex-col items-center gap-2.5 p-4">
+                                        <span class="flex h-14 items-center justify-center">
+                                            <span class="h-12 w-9 rounded-md border-2 border-current"></span>
+                                        </span>
+                                        <span class="text-xs font-bold">3:4</span>
+                                        <span class="-mt-1.5 text-[0.7rem] text-text-secondary">Portrait</span>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-ratio" class="peer sr-only" title="16:9 Landscape">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card flex flex-col items-center gap-2.5 p-4">
+                                        <span class="flex h-14 items-center justify-center">
+                                            <span class="h-9 w-16 rounded-md border-2 border-current"></span>
+                                        </span>
+                                        <span class="text-xs font-bold">16:9</span>
+                                        <span class="-mt-1.5 text-[0.7rem] text-text-secondary">Landscape</span>
+                                    </div>
+                                </label>
+
+                                <label class="relative block">
+                                    <input type="radio" name="ad-ratio" class="peer sr-only" title="9:16 Story">
+                                    <span class="option-check">
+                                        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                    </span>
+                                    <div class="option-card flex flex-col items-center gap-2.5 p-4">
+                                        <span class="flex h-14 items-center justify-center">
+                                            <span class="h-[52px] w-[29px] rounded-md border-2 border-current"></span>
+                                        </span>
+                                        <span class="text-xs font-bold">9:16</span>
+                                        <span class="-mt-1.5 text-[0.7rem] text-text-secondary">Story</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Section 7: Additional prompt -->
+                        <section class="card p-5 sm:p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-extrabold text-accent">7</span>
+                                <h2 class="text-base font-bold">Additional Instructions</h2>
+                            </div>
+
+                            <label class="mt-5 block">
+                                <span class="block text-xs text-text-secondary">Describe how you want your advertisement to look.</span>
+                                <textarea name="additional-instructions" class="textarea-field mt-2" placeholder="--"></textarea>
+                                <span class="field-hint">Optional — mention props, mood, lighting or anything else the AI should know.</span>
+                            </label>
+                        </section>
+
+                        <!-- Section 8: Generation action -->
+                        <section class="card border-primary/35 p-5 sm:p-6">
+                            <button type="button" class="btn btn-primary btn-lg w-full">
+                                <svg class="h-[1.15rem] w-[1.15rem]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+                                Generate Advertisement
+                            </button>
+
+                            <p class="mt-4 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-text-secondary">
+                                <svg class="mt-px h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                <span>Each generation uses 1 of your 3 daily image generations included in the provisional plan.</span>
+                            </p>
+                        </section>
+                    </form>
+
+                    <!-- ============ Right: preview panel ============ -->
+                    <aside class="preview-root lg:sticky lg:top-24" title="Advertisement preview">
+                        <div class="card overflow-hidden">
+                            <div class="flex flex-col gap-3 border-b border-border/50 px-5 py-4">
+                                <h2 class="flex items-center gap-2 text-base font-bold">
+                                    <svg class="h-[1.1rem] w-[1.1rem] text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                                    Preview
+                                    <span class="ml-1 text-xs font-medium text-text-secondary">Generation states</span>
+                                </h2>
+                                <div class="flex flex-wrap gap-1.5" title="Preview states">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="preview-state" class="pp-state-empty peer sr-only" checked title="Empty state">
+                                        <span class="tab-pill">Empty</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="preview-state" class="pp-state-selected peer sr-only" title="Image selected state">
+                                        <span class="tab-pill">Selected</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="preview-state" class="pp-state-generating peer sr-only" title="Generating state">
+                                        <span class="tab-pill">Generating</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="preview-state" class="pp-state-completed peer sr-only" title="Completed state">
+                                        <span class="tab-pill">Completed</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="preview-state" class="pp-state-failed peer sr-only" title="Failed state">
+                                        <span class="tab-pill">Failed</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="p-5 sm:p-6">
+
+                                <!-- State: empty -->
+                                <section class="preview-panel panel-empty flex-col flex gap-3 rounded-xl border-2 border-dashed border-border/70 bg-surface/15 px-6 py-16">
+                                    <span class="empty-icon mx-auto h-14 w-14">
+                                        <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                    </span>
+                                    <h3 class="text-center text-sm font-bold">Your advertisement preview will appear here</h3>
+                                    <p class="mx-auto max-w-xs text-center text-xs leading-relaxed text-text-secondary">Upload a product image and configure your settings to get started.</p>
+                                </section>
+
+                                <!-- State: image selected -->
+                                <section class="preview-panel panel-selected flex-col flex gap-4">
+                                    <figure class="relative m-0 overflow-hidden rounded-xl border border-border/60">
+                                        <img src="../src/assets/images/perfume-before.jpg" alt="Original product image selected for generation" width="864" height="1152" class="aspect-square w-full object-cover" loading="lazy" decoding="async">
+                                        <figcaption class="absolute top-3 left-3">
+                                            <span class="badge bg-background/85 text-text ring-1 ring-accent/40 ring-inset backdrop-blur-sm normal-case">Original photo</span>
+                                        </figcaption>
+                                    </figure>
+
+                                    <p class="flex items-center gap-2 text-sm font-bold">
+                                        <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                        Ready to generate
+                                    </p>
+                                    <p class="-mt-2 text-xs leading-relaxed text-text-secondary">Your product image is set. Press “Generate Advertisement” to create your visual.</p>
+
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="badge badge-primary normal-case">Style: Luxury</span>
+                                        <span class="badge badge-primary normal-case">Background: Studio</span>
+                                        <span class="badge badge-primary normal-case">Ratio: 1:1</span>
+                                    </div>
+                                </section>
+
+                                <!-- State: generating -->
+                                <section class="preview-panel panel-generating flex-col flex gap-4">
+                                    <div class="skeleton aspect-square w-full"></div>
+                                    <div class="progress-track progress-indeterminate"></div>
+                                    <div class="flex items-center gap-3.5">
+                                        <span class="empty-icon h-11 w-11 shrink-0">
+                                            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+                                        </span>
+                                        <div>
+                                            <p class="text-sm font-bold">Generating your advertisement…</p>
+                                            <p class="mt-0.5 text-xs text-text-secondary">PixelPilot is applying the Luxury style to your product.</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs leading-relaxed text-text-secondary">Please keep this page open while your advertisement is being created.</p>
+                                </section>
+
+                                <!-- State: completed -->
+                                <section class="preview-panel panel-completed flex-col flex gap-4">
+                                    <figure class="relative m-0 overflow-hidden rounded-xl border border-accent/50 shadow-lg shadow-black/20">
+                                        <img src="../src/assets/images/perfume-after.jpg" alt="Completed AI-generated luxury perfume advertisement" width="864" height="1152" class="aspect-square w-full object-cover" loading="lazy" decoding="async">
+                                        <figcaption class="absolute top-3 left-3">
+                                            <span class="badge bg-accent text-on-accent normal-case">Advertisement</span>
+                                        </figcaption>
+                                    </figure>
+
+                                    <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                                        <figure class="m-0 overflow-hidden rounded-lg border border-border/60">
+                                            <img src="../src/assets/images/perfume-before.jpg" alt="Original product photo" width="864" height="1152" class="aspect-square w-full object-cover" loading="lazy" decoding="async">
+                                        </figure>
+                                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                        </span>
+                                        <figure class="m-0 overflow-hidden rounded-lg border border-accent/50">
+                                            <img src="../src/assets/images/perfume-after.jpg" alt="Generated advertisement result" width="864" height="1152" class="aspect-square w-full object-cover" loading="lazy" decoding="async">
+                                        </figure>
+                                    </div>
+                                    <div class="-mt-2 grid grid-cols-2 gap-3 text-center text-[0.7rem] font-semibold text-text-secondary">
+                                        <span>Before</span>
+                                        <span class="text-text">After</span>
+                                    </div>
+
+                                    <div class="flex flex-col gap-2.5 sm:flex-row">
+                                        <button type="button" class="btn btn-primary btn-md flex-1">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                            Download
+                                        </button>
+                                        <button type="button" class="btn btn-outline btn-md flex-1">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                            Regenerate
+                                        </button>
+                                    </div>
+
+                                    <dl class="grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl border border-border/50 bg-surface/20 p-4 text-xs">
+                                        <div>
+                                            <dt class="font-medium text-text-secondary">Style</dt>
+                                            <dd class="mt-0.5 font-bold">Luxury</dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-medium text-text-secondary">Background</dt>
+                                            <dd class="mt-0.5 font-bold">Studio</dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-medium text-text-secondary">Aspect ratio</dt>
+                                            <dd class="mt-0.5 font-bold">1:1</dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-medium text-text-secondary">Resolution</dt>
+                                            <dd class="mt-0.5 font-bold">--</dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <!-- State: failed -->
+                                <section class="preview-panel panel-failed flex-col flex gap-3 rounded-xl border-2 border-dashed border-primary/45 bg-primary/5 px-6 py-16">
+                                    <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+                                        <svg class="h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                    </span>
+                                    <h3 class="text-center text-sm font-bold">Generation failed</h3>
+                                    <p class="mx-auto max-w-xs text-center text-xs leading-relaxed text-text-secondary">Something went wrong while creating your advertisement. Please try again — if the problem persists, contact support.</p>
+                                    <button type="button" class="btn btn-primary btn-sm mx-auto mt-1">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                        Try Again
+                                    </button>
+                                </section>
+
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="border-t border-border/40 px-4 py-5 sm:px-6 lg:px-8">
+            <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-xs text-text-secondary 2xl:max-w-7xl">
+                <p>© -- PixelPilot. All rights reserved.</p>
+                <p>AI-powered product advertising studio</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Toast notification (component example) -->
+    <div class="toast">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold">Advertisement generated</p>
+            <p class="mt-0.5 text-xs text-text-secondary">Your image is ready to download.</p>
+        </div>
+        <button type="button" class="icon-btn h-7 w-7" title="Dismiss notification">
+            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+    </div>
+
+</body>
+</html>
