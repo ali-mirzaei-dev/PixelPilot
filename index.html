@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="src/css/output.css">
 </head>
 
-<body>
+<body class="dark">
 
     <!-- ================= Header ================= -->
     <header class="sticky top-0 z-40 border-b border-border/40 bg-background/85 backdrop-blur-md">
@@ -34,12 +34,14 @@
             </nav>
 
             <div class="flex items-center gap-2.5">
-                <label class="icon-btn theme-toggle" title="Toggle theme">
-                    <input type="checkbox" class="pp-theme-input peer sr-only">
-                    <svg class="h-[1.1rem] w-[1.1rem] peer-checked:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button class="icon-btn theme-toggle" type="button" title="Toggle theme">
+                    <!-- Moon icon -->
+                    <svg class="h-[1.1rem] w-[1.1rem] dark-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
                     </svg>
-                    <svg class="hidden h-[1.1rem] w-[1.1rem] peer-checked:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                    <!-- Sun icon -->
+                    <svg class="h-[1.1rem] w-[1.1rem] light-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="4" />
                         <path d="M12 2v2" />
                         <path d="M12 20v2" />
@@ -50,7 +52,7 @@
                         <path d="m6.34 17.66-1.41 1.41" />
                         <path d="m19.07 4.93-1.41 1.41" />
                     </svg>
-                </label>
+                </button>
                 <a href="pages/login.html" class="top-link hidden sm:inline-flex">Login</a>
                 <a href="pages/register.html" class="btn btn-primary px-5 py-2.5">Get Started</a>
             </div>
@@ -557,6 +559,7 @@
         </div>
     </footer>
 
+    <script src="src/js/main.js"></script>
 </body>
 
 </html>

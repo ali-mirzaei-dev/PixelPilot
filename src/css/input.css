@@ -1,15 +1,8 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   PixelPilot — Design System
-   Tailwind CSS v4 (CSS-first configuration)
-   Warm, earthy, premium editorial identity. Dark theme is the default.
-   ========================================================================== */
-
 @theme {
     --font-sans: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-    /* Dark theme (default) */
     --color-primary: #B85C38;
     --color-primary-hover: #9E4B2F;
     --color-accent: #E0C097;
@@ -22,7 +15,6 @@
     --color-text-white: #ffffff;
     --color-border: #5C3D2E;
 
-    /* Semantic foregrounds for accent / primary fills */
     --color-on-primary: #ffffff;
     --color-on-accent: #2D2424;
 }
@@ -32,12 +24,7 @@
         color-scheme: dark;
     }
 
-    /* The .light class overrides the default dark theme.
-       The same override also powers the CSS-only theme toggle:
-       a hidden checkbox (class pp-theme-input) inside a label toggles
-       the light variables via :has() — no JavaScript involved. */
-    .light,
-    html:has(.pp-theme-input:checked) {
+    .light {
         color-scheme: light;
 
         --color-primary: #AD8B73;
@@ -101,12 +88,13 @@
         display: none;
     }
 
-    details > summary {
+    details>summary {
         cursor: pointer;
     }
 }
 
 @layer components {
+
     /* ------------------------------------------------ Layout helpers */
     .container-page {
         @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
@@ -177,7 +165,7 @@
     .select-field {
         @apply w-full cursor-pointer rounded-xl border border-border bg-surface/25 px-4 py-3 text-sm text-text transition-colors hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
     }
-    
+
     /* Native select options need explicit colors in some browsers */
     .select-field option {
         background-color: var(--color-surface);
@@ -222,14 +210,12 @@
         @apply text-primary;
     }
 
-    .light .display-accent,
-    html:has(.pp-theme-input:checked) .display-accent {
+    .light .display-accent {
         @apply text-primary-hover;
     }
 
     /* Small primary-tinted icons need more contrast in light theme */
-    .light svg.text-primary,
-    html:has(.pp-theme-input:checked) svg.text-primary {
+    .light svg.text-primary {
         color: var(--color-primary-hover);
     }
 
@@ -310,8 +296,7 @@
     }
 
     /* In light theme the accent icon needs more contrast against the faint chip */
-    .light .empty-icon,
-    html:has(.pp-theme-input:checked) .empty-icon {
+    .light .empty-icon {
         color: var(--color-primary-hover);
     }
 
@@ -320,8 +305,7 @@
         @apply text-accent/45;
     }
 
-    .light .ghost-number,
-    html:has(.pp-theme-input:checked) .ghost-number {
+    .light .ghost-number {
         @apply text-text-secondary/40;
     }
 
@@ -371,9 +355,12 @@
     }
 
     @keyframes pp-float {
-        0%, 100% {
+
+        0%,
+        100% {
             transform: translateY(0);
         }
+
         50% {
             transform: translateY(-6px);
         }
@@ -383,15 +370,19 @@
         0% {
             inset-inline-start: -35%;
         }
+
         100% {
             inset-inline-start: 100%;
         }
     }
 
     @keyframes pp-pulse-dot {
-        0%, 100% {
+
+        0%,
+        100% {
             opacity: 1;
         }
+
         50% {
             opacity: 0.3;
         }
@@ -422,6 +413,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         .animate-float,
         .animate-dot,
         .skeleton::after,
