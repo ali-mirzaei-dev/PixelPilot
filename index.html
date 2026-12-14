@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="utf-8">
@@ -15,10 +15,14 @@
 
 <body class="dark">
 
-    <!-- ================= Header ================= -->
+    <!--==================#1 HEADER ==================-->
+    <!--=============================================-->
     <header class="sticky top-0 z-40 border-b border-border/40 bg-background/85 backdrop-blur-md">
+
+        <!--///-- Windows --///-->
         <div class="container-page flex h-16 items-center justify-between gap-4">
-            <a href="index.html" class="flex shrink-0 items-center gap-2.5">
+            <!--==================#1-1 LOGO ==================-->
+            <a href="#" class="flex shrink-0 items-center gap-2.5">
                 <svg class="h-9 w-9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
                     <rect width="48" height="48" rx="13" fill="#B85C38" />
                     <path d="M24 9l2.9 9.1L36 21l-9.1 2.9L24 33l-2.9-9.1L12 21l9.1-2.9L24 9z" fill="#FFFBE9" />
@@ -27,13 +31,17 @@
                 <span class="text-lg font-extrabold tracking-tight">Pixel<span class="text-primary">Pilot</span></span>
             </a>
 
+            <!--==================#1-2 NAVIGATION ==================-->
             <nav class="hidden items-center gap-8 md:flex" title="Primary navigation">
-                <a href="index.html" class="top-link">Features</a>
-                <a href="index.html" class="top-link">How It Works</a>
-                <a href="pages/creations.html" class="top-link">Examples</a>
+                <a href="#featuresSection" class="top-link">Features</a>
+                <a href="#howItWorksSection" class="top-link">How It Works</a>
+                <a href="#ExamplesSection" class="top-link">Examples</a>
             </nav>
 
+            <!--==================#1-3 BUTTONS ==================-->
             <div class="flex items-center gap-2.5">
+
+                <!--=======#1-3-1 THEME TOGGLE =======-->
                 <button class="icon-btn theme-toggle" type="button" title="Toggle theme">
                     <!-- Moon icon -->
                     <svg class="h-[1.1rem] w-[1.1rem] dark-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -53,11 +61,16 @@
                         <path d="m19.07 4.93-1.41 1.41" />
                     </svg>
                 </button>
+
+                <!--=======#1-3-2 LOGIN BTN =======-->
                 <a href="pages/login.html" class="top-link hidden sm:inline-flex">Login</a>
+
+                <!--=======#1-3-3 SIGN IN BTN =======-->
                 <a href="pages/register.html" class="btn btn-primary px-5 py-2.5">Get Started</a>
             </div>
         </div>
 
+        <!-- Mobile -->
         <nav class="container-page flex items-center gap-7 overflow-x-auto border-t border-border/40 py-3 no-scrollbar md:hidden" title="Sections">
             <a href="index.html" class="text-sm font-semibold text-text-secondary">Features</a>
             <a href="index.html" class="text-sm font-semibold text-text-secondary">How It Works</a>
@@ -66,14 +79,18 @@
         </nav>
     </header>
 
+    <!--==================#2 CONTENT ==================-->
+    <!--==============================================-->
     <main>
 
-        <!-- ================= Hero ================= -->
+        <!--==================#2-1 HERO ==================-->
         <section class="relative overflow-hidden">
-            <div class="pointer-events-none absolute -top-32 right-[-6rem] h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
-            <div class="pointer-events-none absolute top-72 left-[-8rem] h-80 w-80 rounded-full bg-primary/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-72 -left-32 h-80 w-80 rounded-full bg-primary/10 blur-3xl"></div>
 
             <div class="container-page grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:py-24">
+
+                <!--=======#2-1-1 MOTO =======-->
                 <div class="relative">
                     <span class="badge badge-accent normal-case py-1.5 pl-2 pr-3">
                         <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -90,6 +107,7 @@
                         Create professional product advertising visuals with AI. Transform ordinary product photography into scroll-stopping marketing content.
                     </p>
 
+                    <!-- buttons -->
                     <div class="mt-9 flex flex-wrap items-center gap-4">
                         <a href="pages/create.html" class="btn btn-primary btn-lg">
                             Start Creating
@@ -101,28 +119,42 @@
                         <a href="pages/creations.html" class="btn btn-outline btn-lg">Explore Examples</a>
                     </div>
 
+                    <!-- small texts -->
                     <p class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-text-secondary">
                         <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
                                 <path d="M12 12v9" />
                                 <path d="m16 16-4-4-4 4" />
-                            </svg> Upload</span>
+                            </svg>
+                            Upload
+                        </span>
                         <span class="h-1 w-1 rounded-full bg-text-secondary/50"></span>
                         <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
                                 <circle cx="12" cy="12" r="3" />
-                            </svg> Customize</span>
+                            </svg>
+                            Customize
+                        </span>
                         <span class="h-1 w-1 rounded-full bg-text-secondary/50"></span>
-                        <span class="flex items-center gap-1.5"><svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="h-3.5 w-3.5 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" x2="12" y1="15" y2="3" />
-                            </svg> Download</span>
-                        <span>— no design skills needed.</span>
+                            </svg>
+                            Download
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="h-3.5 w-3.5 shrink-0 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
+                                <path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z" />
+                            </svg>
+                            No design skills needed.
+                        </span>
                     </p>
                 </div>
 
-                <!-- Hero visual: before / after composition -->
+                <!--=======#2-1-2 PHOTOS =======-->
                 <div class="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none lg:justify-self-end">
                     <div class="pointer-events-none absolute -inset-10 rounded-[3rem] bg-accent/10 blur-3xl"></div>
 
@@ -159,8 +191,8 @@
             </div>
         </section>
 
-        <!-- ================= Features ================= -->
-        <section class="section-pad border-t border-border/30">
+        <!--==================#2-2 FEATURES ==================-->
+        <section id="featuresSection" class="section-pad border-t border-border/30">
             <div class="container-page">
                 <div class="mx-auto max-w-2xl text-center">
                     <p class="eyebrow-label">Features</p>
@@ -243,8 +275,8 @@
             </div>
         </section>
 
-        <!-- ================= How It Works ================= -->
-        <section class="section-pad border-t border-border/30 bg-surface/20">
+        <!--==================#2-3 HOW IT WORKS ==================-->
+        <section id="howItWorksSection" class="section-pad border-t border-border/30 bg-surface/20">
             <div class="container-page">
                 <div class="mx-auto max-w-2xl text-center">
                     <p class="eyebrow-label">How It Works</p>
@@ -315,7 +347,7 @@
         </section>
 
         <!-- ================= Advertising Styles Showcase ================= -->
-        <section class="section-pad">
+        <section id="ExamplesSection" class="section-pad">
             <div class="container-page">
                 <div class="mx-auto max-w-2xl text-center">
                     <p class="eyebrow-label">Advertising Styles</p>
@@ -325,8 +357,8 @@
 
                 <div class="mt-12 grid gap-5 sm:grid-cols-2 sm:mt-16 lg:grid-cols-4">
                     <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
-                        <img src="src/assets/images/cosmetics-luxury.jpg" alt="Luxury style cosmetics advertisement with golden cinematic lighting" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <img src="src/assets/images/cosmetics-luxury.jpg" alt="Luxury style cosmetics advertisement with golden cinematic lighting" width="864" height="1152" class="aspect-3/4 w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent"></div>
                         <div class="absolute inset-x-0 bottom-0 p-5">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
                                 <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -341,8 +373,8 @@
                     </a>
 
                     <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
-                        <img src="src/assets/images/skincare-minimal.jpg" alt="Minimal style skincare advertisement on a warm beige backdrop" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <img src="src/assets/images/skincare-minimal.jpg" alt="Minimal style skincare advertisement on a warm beige backdrop" width="864" height="1152" class="aspect-3/4 w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent"></div>
                         <div class="absolute inset-x-0 bottom-0 p-5">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
                                 <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -358,8 +390,8 @@
                     </a>
 
                     <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
-                        <img src="src/assets/images/sneaker-creative.jpg" alt="Creative style sneaker advertisement with colorful paper shapes" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <img src="src/assets/images/sneaker-creative.jpg" alt="Creative style sneaker advertisement with colorful paper shapes" width="864" height="1152" class="aspect-3/4 w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent"></div>
                         <div class="absolute inset-x-0 bottom-0 p-5">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
                                 <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -375,8 +407,8 @@
                     </a>
 
                     <a href="pages/create.html" class="group relative block overflow-hidden rounded-2xl border border-border/70">
-                        <img src="src/assets/images/coffee-natural.jpg" alt="Natural style coffee advertisement with botanical elements" width="864" height="1152" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                        <img src="src/assets/images/coffee-natural.jpg" alt="Natural style coffee advertisement with botanical elements" width="864" height="1152" class="aspect-3/4 w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent"></div>
                         <div class="absolute inset-x-0 bottom-0 p-5">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.68rem] font-bold text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm">
                                 <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -405,7 +437,7 @@
                 <div class="mt-12 grid items-center gap-6 sm:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
                     <figure class="m-0">
                         <div class="overflow-hidden rounded-2xl border border-border/70">
-                            <img src="src/assets/images/watch-before.jpg" alt="Plain catalog photo of a wristwatch on a white background" width="864" height="1152" class="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async">
+                            <img src="src/assets/images/watch-before.jpg" alt="Plain catalog photo of a wristwatch on a white background" width="864" height="1152" class="aspect-4/5 w-full object-cover" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="mt-3 flex items-center justify-between gap-3">
                             <span class="text-sm font-bold text-text-secondary">Before</span>
@@ -422,7 +454,7 @@
 
                     <figure class="m-0">
                         <div class="overflow-hidden rounded-2xl border border-accent/40 shadow-xl shadow-black/20">
-                            <img src="src/assets/images/watch-after.jpg" alt="Premium AI-generated watch advertisement with dramatic warm lighting" width="864" height="1152" class="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async">
+                            <img src="src/assets/images/watch-after.jpg" alt="Premium AI-generated watch advertisement with dramatic warm lighting" width="864" height="1152" class="aspect-4/5 w-full object-cover" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-2">
                             <span class="flex items-center gap-1.5 text-sm font-bold text-text"><span class="h-2 w-2 rounded-full bg-primary"></span>After</span>
@@ -457,7 +489,7 @@
         <section class="section-pad">
             <div class="container-page">
                 <div class="relative overflow-hidden rounded-3xl border border-border/60 bg-surface/35 px-6 py-16 text-center sm:px-12 sm:py-20">
-                    <div class="pointer-events-none absolute -top-28 left-1/2 h-72 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -top-28 left-1/2 h-72 w-2xl max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"></div>
                     <div class="pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
 
                     <h2 class="relative text-3xl font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">Your Next Great Advertisement <span class="display-accent">Starts Here.</span></h2>
@@ -475,7 +507,8 @@
 
     </main>
 
-    <!-- ================= Footer ================= -->
+    <!--==================#3 FOOTER ==================-->
+    <!--==============================================-->
     <footer class="border-t border-border/40 bg-surface/20">
         <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <div>
@@ -520,9 +553,9 @@
             <nav title="Product">
                 <h3 class="text-xs font-extrabold tracking-[0.18em] text-text uppercase">Product</h3>
                 <ul class="mt-4 space-y-3 text-sm">
-                    <li><a href="index.html" class="top-link">Features</a></li>
-                    <li><a href="index.html" class="top-link">How It Works</a></li>
-                    <li><a href="pages/creations.html" class="top-link">Examples</a></li>
+                    <li><a href="#featuresSection" class="top-link">Features</a></li>
+                    <li><a href="#howItWorksSection" class="top-link">How It Works</a></li>
+                    <li><a href="#ExamplesSection" class="top-link">Examples</a></li>
                     <li><a href="pages/create.html" class="top-link">Create Studio</a></li>
                 </ul>
             </nav>
