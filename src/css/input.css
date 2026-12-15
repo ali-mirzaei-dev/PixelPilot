@@ -423,12 +423,6 @@
     }
 }
 
-/* ==========================================================================
-   CSS-only state switching (no JavaScript)
-   Hidden radio inputs (peers) drive which panel is displayed, using :has().
-   Rules are intentionally UNLAYERED so they take precedence over utilities.
-   ========================================================================== */
-
 /* --- Create Studio: generation preview states --- */
 .preview-root .preview-panel {
     display: none;
